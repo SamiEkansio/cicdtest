@@ -48,22 +48,7 @@ jobs:
         uses: actions/deploy-pages@v5
   docker:
     needs: test
-    runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
-    steps:
-      - uses: actions/checkout@v7
-      - uses: docker/login-action@v4
-        if: github.ref == 'refs/heads/main'
-        with:
-          registry: ghcr.io
-          username: ${{ github.actor }}
-          password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v7
-        with:
-          context: .
-          push: ${{ github.ref == 'refs/heads/main' }}
-          tags: |
-            ghcr.io/samiekansio/cicdtest:latest
-            ghcr.io/samiekansio/cicdtest:${{ github.sha }}
+    uses: ./.github/workflows/docker.yml
